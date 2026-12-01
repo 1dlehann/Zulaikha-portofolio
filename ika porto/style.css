@@ -1,3 +1,4 @@
+
 :root {
     --bg: #f8f7f2;
     --dark: #20251f;
@@ -450,6 +451,83 @@ header {
     display: none;
 }
 
+.task-section {
+    margin-top: 110px;
+    border-top: 1px solid #deded5;
+    padding-top: 80px;
+}
+
+.task-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.task-heading h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.task-heading span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--green);
+    font-weight: 700;
+}
+
+.task-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.task-photo,
+.task-video {
+    background: white;
+    padding-bottom: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.task-photo:hover,
+.task-video:hover {
+    transform: translateY(-5px);
+}
+
+.task-photo img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+.task-photo p,
+.task-video p {
+    padding: 15px 17px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+}
+
+.video-heading {
+    margin-top: 75px;
+}
+
+.task-video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.task-video video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #20251f;
+    object-fit: contain;
+}
+
 .contact {
     max-width: 100%;
     text-align: center;
@@ -639,6 +717,28 @@ footer > a:last-child {
         font-size: 17px;
     }
 
+    .task-photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .task-video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-photo img {
+        height: 200px;
+    }
+
+    .task-heading h3 {
+        font-size: 22px;
+    }
+
+    .task-section {
+        margin-top: 75px;
+        padding-top: 60px;
+    }
+
     footer {
         flex-direction: column;
         text-align: center;
@@ -651,6 +751,14 @@ footer > a:last-child {
     }
 
     .gallery-item img {
+        height: 260px;
+    }
+
+    .task-photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-photo img {
         height: 260px;
     }
 
