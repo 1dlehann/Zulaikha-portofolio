@@ -1,3 +1,4 @@
+
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -11,7 +12,6 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     });
 });
 
-// Filter galeri
 const filters = document.querySelectorAll(".filter");
 const galleryItems = document.querySelectorAll(".gallery-item");
 
@@ -32,7 +32,6 @@ filters.forEach(button => {
     });
 });
 
-// Pratinjau foto
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const closeLightbox = document.getElementById("closeLightbox");
@@ -44,24 +43,25 @@ document.querySelectorAll(".gallery-image").forEach(image => {
     });
 });
 
-closeLightbox.addEventListener("click", () => {
+function hideLightbox() {
     lightbox.classList.remove("show");
-});
+    lightboxImage.src = "";
+}
+
+closeLightbox.addEventListener("click", hideLightbox);
 
 lightbox.addEventListener("click", event => {
     if (event.target === lightbox) {
-        lightbox.classList.remove("show");
+        hideLightbox();
     }
 });
 
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
-        lightbox.classList.remove("show");
+        hideLightbox();
     }
 });
 
-// Kontak WhatsApp
-// Isi dengan nomor khusus publik setelah mendapat persetujuan Ika.
 const nomorWhatsApp = "";
 
 const whatsappLink = document.getElementById("whatsappLink");
